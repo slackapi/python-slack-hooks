@@ -30,7 +30,7 @@ The latest minor version of [Bolt v1](https://pypi.org/project/slack-bolt/) is r
 
 ## Usage
 
-A Slack CLI-compatible Slack application includes a `./slack.json` file that contains hooks specific to that project. Each hook is associated with commands that are available in the Slack CLI. By default, `get-hooks` retrieves all of the [supported hooks](#supported-hooks) and their corresponding scripts as defined in this library.
+A Slack CLI-compatible Slack application includes a `.slack/hooks.json` file that contains hooks specific to that project. Each hook is associated with commands that are available in the Slack CLI. By default, `get-hooks` retrieves all of the [supported hooks](#supported-hooks) and their corresponding scripts as defined in this library.
 
 The CLI will always use the version of the `python-slack-hooks` that is specified in the project's `requirements.txt`.
 
@@ -48,11 +48,11 @@ The hooks currently supported for use within the Slack CLI include `check-update
 
 ### Overriding Hooks
 
-To customize the behavior of a hook, add the hook to your application's `/slack.json` file, and provide a corresponding script to be executed.
+To customize the behavior of a hook, add the hook to your application's `.slack/hooks.json` file, and provide a corresponding script to be executed.
 
 When commands are run, the Slack CLI will look to the project's hook definitions and use those instead of what's defined in this library, if provided.
 
-Below is an example `/slack.json` file that overrides the default `start`:
+Below is an example `.slack/hooks.json` file that overrides the default `start`:
 
 ```json
 {
