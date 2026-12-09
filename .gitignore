@@ -126,3 +126,5 @@ cython_debug/
 # LLM
 .cursor/
 
+# changesets
+node_modules/
