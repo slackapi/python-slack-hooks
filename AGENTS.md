@@ -10,7 +10,7 @@ Python Slack Hooks (`slack_cli_hooks`) -- the Slack CLI hooks for Bolt for Pytho
 
 - **Repository**: <https://github.com/slackapi/python-slack-hooks>
 - **PyPI**: <https://pypi.org/project/slack-cli-hooks/>
-- **Current version**: defined in `slack_cli_hooks/version.py` (referenced by `pyproject.toml` via `[tool.setuptools.dynamic]`)
+- **Current version**: defined in `slack_cli_hooks/version.py` (referenced by `pyproject.toml` via `[tool.setuptools.dynamic]`); the private `package.json` holds the same version for Changesets
 
 ## Environment Setup
 
@@ -146,6 +146,7 @@ The CLI only runs the hooks it defines (`build`, `check-update`, `deploy`, `doct
 3. Add unit tests in `tests/slack_cli_hooks/hooks/test_<name>.py`, and assert the new command in `tests/slack_cli_hooks/hooks/test_get_hooks.py`.
 4. If the hook reads files or the environment, add a scenario test in `tests/scenario_test/test_<name>.py`, like the ones for `get-manifest` and `start`.
 5. Add the hook to the "Supported Hooks" table in `README.md`.
+6. Add a changeset (see Versioning & Releases below) with `"python-slack-hooks": minor`.
 
 ### Adding a Protocol
 
@@ -179,7 +180,8 @@ GitHub Actions (`.github/workflows/ci-build.yml`) runs on every push to `main`, 
 
 ## Versioning & Releases
 
-The version lives in `slack_cli_hooks/version.py`. Releases follow `.github/maintainers_guide.md`; the maintainer will take care of this, so don't bump the version in a feature PR.
+- **Changesets**: A pull request with a change that affects developers adds a `.changeset/<name>.md` file with `"python-slack-hooks": patch|minor|major` frontmatter and one release-notes sentence, written with `npm ci` and then `npx changeset add`, or by hand. Docs, tests and CI changes usually don't need one. See `.github/maintainers_guide.md` "Updating changesets".
+- Each push to `main` with changesets opens or updates a draft release pull request, `chore: release python-slack-hooks vX.Y.Z`, whose commit comes from `scripts/changeset_version.sh` (`changeset version`, the lockfile sync and `slack_cli_hooks/version.py`). Merging it runs the [release workflow](.github/workflows/pypi-release.yml), which publishes to PyPI once the `pypi` deployment is approved, then tags `vX.Y.Z`, creates the GitHub Release and posts the release announcement; the maintainer will take care of this, so don't bump the version in a feature PR. Running that workflow by hand on a branch publishes to TestPyPI, or to PyPI for a development release. See `.github/maintainers_guide.md` "Releasing".
 
 ## PR and Commit Guidelines
 
