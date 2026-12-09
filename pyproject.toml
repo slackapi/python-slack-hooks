@@ -74,5 +74,4 @@ log_date_format = "%Y-%m-%d %H:%M:%S"
 
 [tool.mypy]
 files = "slack_cli_hooks/"
-force_union_syntax = true
 warn_unused_ignores = true
