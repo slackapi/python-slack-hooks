@@ -44,8 +44,8 @@ def wait_for_socket_mode_server(port: int, secs: int):
 
 def stop_socket_mode_server(test):
     print(test)
-    test.server.stop()
-    test.server.close()
+    test.server.loop.run_callback_threadsafe(test.server.close)
+    test.sm_thread.join()
 
 
 async def stop_socket_mode_server_async(test: TestCase):
