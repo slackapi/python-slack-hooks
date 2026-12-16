@@ -46,8 +46,3 @@ def stop_socket_mode_server(test):
     print(test)
     test.server.loop.run_callback_threadsafe(test.server.close)
     test.sm_thread.join()
-
-
-async def stop_socket_mode_server_async(test: TestCase):
-    test.server.stop()
-    test.server.close()
