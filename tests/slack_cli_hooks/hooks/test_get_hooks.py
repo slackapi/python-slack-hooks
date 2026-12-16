@@ -7,6 +7,9 @@ from slack_cli_hooks.hooks.get_hooks import hooks_payload
 
 
 class TestGetHooks:
+    def teardown_method(self):
+        importlib.reload(get_hooks)
+
     def test_exec_uses_sys_executable(self):
         with patch.object(sys, "executable", "/usr/bin/python3"), patch.object(sys, "platform", "linux"):
             importlib.reload(get_hooks)
