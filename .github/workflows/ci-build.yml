@@ -48,14 +48,14 @@ jobs:
         run: ./scripts/run_mypy.sh
 
   unittest:
-    name: Unit tests (${{ matrix.python-version }}${{ matrix.os == 'windows-latest' && ', windows' || '' }})
+    name: Unit tests
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-24.04
+          - ubuntu-latest
           - windows-latest
         python-version:
           - "3.9"
