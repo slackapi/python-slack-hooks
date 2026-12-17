@@ -1,3 +1,4 @@
+import os
 from unittest import mock
 
 import pytest
@@ -32,8 +33,8 @@ class TestGetManifest:
             manifest_path = find_file_path("/dir", "manifest.json")
             spam_path = find_file_path("/dir", "spam.json")
 
-        assert manifest_path == "/dir/manifest.json"
-        assert spam_path == "/dir/subdir/spam.json"
+        assert manifest_path == os.path.join("/dir", "manifest.json")
+        assert spam_path == os.path.join("/dir/subdir", "spam.json")
 
     def test_find_file_path_error(self):
         test_file_name = "test.json"

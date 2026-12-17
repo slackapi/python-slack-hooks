@@ -6,9 +6,13 @@ from unittest.mock import MagicMock
 from urllib.request import Request
 
 
+HOSTNAME_RESOLUTION_ENV = ["SYSTEMROOT"]
+
+
 def remove_os_env_temporarily() -> dict:
     old_env = os.environ.copy()
     os.environ.clear()
+    os.environ.update({key: old_env[key] for key in HOSTNAME_RESOLUTION_ENV if key in old_env})
     return old_env
 
 
