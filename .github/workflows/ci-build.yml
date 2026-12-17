@@ -67,7 +67,6 @@ jobs:
           - "3.15"
           - "pypy3.10"
         exclude:
-          # gevent, which the mock Socket Mode server runs on, ships no event loop for PyPy on Windows.
           - os: windows-latest
             python-version: "pypy3.10"
     permissions:
