@@ -9,9 +9,11 @@ PROTOCOL: Protocol
 # Wrap sys.executable in quotes to prevent execution failures if a white space is present in the absolute python path.
 # On Windows the CLI runs hooks with PowerShell, which needs the & call operator to run a quoted path.
 # An apostrophe in the path is doubled for PowerShell, and closed, escaped and reopened for sh.
+# PowerShell also ends a single-quoted string at the curly single quotes, so those are doubled too.
+POWERSHELL_SINGLE_QUOTES = "'\u2018\u2019\u201a\u201b"
 if sys.executable:
     if sys.platform == "win32":
-        EXEC = "& '" + sys.executable.replace("'", "''") + "'"
+        EXEC = "& '" + sys.executable.translate({ord(quote): quote * 2 for quote in POWERSHELL_SINGLE_QUOTES}) + "'"
     else:
         EXEC = "'" + sys.executable.replace("'", "'\\''") + "'"
 else:
