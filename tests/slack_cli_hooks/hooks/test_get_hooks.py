@@ -19,6 +19,7 @@ class TestGetHooks:
         with patch.object(sys, "executable", "C:\\Python\\python.exe"), patch.object(sys, "platform", "win32"):
             importlib.reload(get_hooks)
             assert get_hooks.EXEC == "& 'C:\\Python\\python.exe'"
+            assert get_hooks.hooks_payload["hooks"]["start"].startswith("& 'C:\\Python\\python.exe' ")
 
     def test_exec_falls_back_to_python_when_sys_executable_is_empty(self):
         with patch.object(sys, "executable", ""):
