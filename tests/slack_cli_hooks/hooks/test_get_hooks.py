@@ -21,6 +21,21 @@ class TestGetHooks:
             assert get_hooks.EXEC == "& 'C:\\Python\\python.exe'"
             assert get_hooks.hooks_payload["hooks"]["start"].startswith("& 'C:\\Python\\python.exe' ")
 
+    def test_exec_escapes_an_apostrophe_on_windows(self):
+        with patch.object(sys, "executable", "C:\\Users\\O'Brien\\python.exe"), patch.object(sys, "platform", "win32"):
+            importlib.reload(get_hooks)
+            assert get_hooks.EXEC == "& 'C:\\Users\\O''Brien\\python.exe'"
+
+    def test_exec_escapes_a_curly_apostrophe_on_windows(self):
+        with patch.object(sys, "executable", "C:\\Users\\O\u2019Brien\\python.exe"), patch.object(sys, "platform", "win32"):
+            importlib.reload(get_hooks)
+            assert get_hooks.EXEC == "& 'C:\\Users\\O\u2019\u2019Brien\\python.exe'"
+
+    def test_exec_escapes_an_apostrophe(self):
+        with patch.object(sys, "executable", "/home/o'brien/python"), patch.object(sys, "platform", "linux"):
+            importlib.reload(get_hooks)
+            assert get_hooks.EXEC == "'/home/o'\\''brien/python'"
+
     def test_exec_falls_back_to_python_when_sys_executable_is_empty(self):
         with patch.object(sys, "executable", ""):
             importlib.reload(get_hooks)
