@@ -48,12 +48,15 @@ jobs:
         run: ./scripts/run_mypy.sh
 
   unittest:
-    name: Unit tests
-    runs-on: ubuntu-24.04
+    name: Unit tests (${{ matrix.python-version }}${{ matrix.os == 'windows-latest' && ', windows' || '' }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
+        os:
+          - ubuntu-24.04
+          - windows-latest
         python-version:
           - "3.9"
           - "3.10"
@@ -74,8 +77,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
+        shell: bash
         run: |
-          pip install -U pip
+          python -m pip install -U pip
           pip install -r requirements.txt
           pip install -r requirements/testing.txt
       - name: Run tests
@@ -87,7 +91,7 @@ jobs:
         with:
           directory: ./reports/
           fail_ci_if_error: true
-          flags: ${{ matrix.python-version }}
+          flags: ${{ matrix.os }}-${{ matrix.python-version }}
           report_type: test_results
           token: ${{ secrets.CODECOV_TOKEN }}
           verbose: true
