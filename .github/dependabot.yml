@@ -6,7 +6,11 @@ updates:
   - package-ecosystem: "pip"
     directory: "/" # Location of package manifests
     schedule:
-      interval: "weekly"
+      interval: "daily"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "slack*"
     open-pull-requests-limit: 5
     ignore:
       # Maintainers bump the minimum slack-bolt version manually so the project
@@ -15,10 +19,14 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "daily"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "slackapi/*"
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "daily"
     cooldown:
       default-days: 7
