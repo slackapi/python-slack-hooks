@@ -57,11 +57,13 @@ Below is an example `.slack/hooks.json` file that overrides the default `start`:
 ```json
 {
   "hooks": {
-    "get-hooks": "python3 -m slack_cli_hooks.hooks.get_hooks",
-    "start": "python3 app.py"
+    "get-hooks": "python -m slack_cli_hooks.hooks.get_hooks",
+    "start": "python app.py"
   }
 }
 ```
+
+These commands use `python` from the project's activated virtual environment. Outside of a virtual environment, macOS and Linux might only include `python3`.
 
 ## Contributing
 

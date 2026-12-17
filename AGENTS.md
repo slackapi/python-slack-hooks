@@ -103,7 +103,7 @@ The CLI reads a hook's `stdout` as its response, so hook code never calls `print
 
 ### Hook Commands Use the Running Interpreter
 
-Every command in `hooks_payload` starts with `EXEC`, the quoted `sys.executable`, so the CLI runs hooks with the same Python (and venv) that answered `get-hooks`. The quotes keep paths with spaces working. New hook commands use the same prefix.
+Every command in `hooks_payload` starts with `EXEC`, the quoted `sys.executable`, so the CLI runs hooks with the same Python (and venv) that answered `get-hooks`. The quotes keep paths with spaces working. On Windows the CLI runs hooks with PowerShell, which needs its `&` call operator to run a quoted path, so `EXEC` starts with `& ` there. When `sys.executable` is empty, `EXEC` falls back to `python`. New hook commands use the same prefix.
 
 ### Runtime Dependencies Ship to Every App
 

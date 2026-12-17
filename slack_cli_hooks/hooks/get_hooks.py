@@ -6,8 +6,12 @@ from slack_cli_hooks.protocol import DefaultProtocol, MessageBoundaryProtocol, P
 
 PROTOCOL: Protocol
 
-# Wrap sys.executable in quotes to prevent execution failures if a white space is present in the absolute python path
-EXEC = f"'{sys.executable}'" or "python3"
+# Wrap sys.executable in quotes to prevent execution failures if a white space is present in the absolute python path.
+# On Windows the CLI runs hooks with PowerShell, which needs the & call operator to run a quoted path.
+if sys.executable:
+    EXEC = f"& '{sys.executable}'" if sys.platform == "win32" else f"'{sys.executable}'"
+else:
+    EXEC = "python"
 
 
 hooks_payload = {
